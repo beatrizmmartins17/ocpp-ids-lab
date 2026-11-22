@@ -1,0 +1,20 @@
+# Dados grandes e resultados gerados (não devem ir para o GitHub)
+data/raw/*
+data/processed/*
+results/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!results/.gitkeep
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# VS Code
+.vscode/
