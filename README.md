@@ -1,67 +1,56 @@
-# OCPP IDS Lab
+# OCPP Incident Response
 
-Laboratório de deteção, resposta e recuperação de incidentes de cibersegurança
-em infraestruturas de carregamento de veículos elétricos baseadas em OCPP.
+Automated cyber incident detection, response and recovery for OCPP-based electric vehicle (EV) charging infrastructure.
 
-Projeto MIKADO (GECAD, ISEP) — Beatriz Ferreira.
+Research work by Beatriz Ferreira (ISEP, MIKADO project, GECAD), supervised by Pedro Pinto.
 
-## O que é
+## Overview
 
-Um ambiente de laboratório, em software, onde postos de carregamento simulados
-comunicam com uma central (CSMS) através do protocolo OCPP 1.6. Os postos
-reproduzem sessões de carregamento reais de um dataset público. Sobre este
-tráfego é possível injetar ataques e testar regras de deteção.
+Charging stations communicate with a Charging Station Management System (CSMS) through the Open Charge Point Protocol (OCPP). This repository contains the testbed, data generation, detection, response and recovery code used in the dissertation, together with the material of the systematic literature review.
 
-## Estrutura
+## Repository structure
 
-    ocpp-ids-lab/
-    ├── src/                     código
-    │   ├── limpar_dataset.py    limpa o dataset de carregamentos
-    │   └── laboratorio_ocpp.py  central + postos simulados + ataque S1
+    .
+    ├── poc/            proof of concept (Python CSMS, simulated stations, attack S1)
+    ├── lab/            containerized testbed (CSMS + station emulators) - planned
+    ├── src/
+    │   ├── detection/  detection rules and models - planned
+    │   └── response/   response and recovery playbooks - planned
     ├── data/
-    │   ├── raw/                 dataset original (não vai para o GitHub)
-    │   └── processed/           dataset limpo
-    ├── results/                 resultados gerados (não vão para o GitHub)
-    ├── docs/                    notas
-    ├── requirements.txt         bibliotecas necessárias
-    └── README.md
+    │   ├── raw/        original datasets (not versioned)
+    │   └── processed/  cleaned datasets (not versioned)
+    ├── experiments/    experiment scripts and results - planned
+    ├── slr/            systematic literature review: search log and screening
+    ├── docs/           notes
+    ├── requirements.txt
+    └── LICENSE
 
-## Como correr
+## Status
 
-1. Instalar as bibliotecas:
+| Component | Status |
+| --- | --- |
+| Proof of concept (S1, rules R1 and R2) | Done (`v0.1-poc`) |
+| Systematic literature review | In progress |
+| Containerized testbed (milestone M1) | Planned |
+| Dataset generation and validation (M2) | Planned |
+| Detection module (M3) | Planned |
+| Response and recovery playbooks (M4) | Planned |
+| Experimental evaluation (M5) | Planned |
 
-       pip install -r requirements.txt
+## Data
 
-2. Colocar o ficheiro `Dataset1_charging_reports.csv` em `data/raw/`.
+The charging sessions come from the public SINTEF residential EV charging dataset. It is not stored in this repository. Download `Dataset1` from Zenodo (record 12730566) and place it in `data/raw/`:
 
-3. Limpar o dataset:
+> Å. L. Sørensen, I. Sartori, K. B. Lindberg and I. Andresen, "Electric vehicle charging dataset with 35,000 charging sessions from 12 residential locations in Norway," *Data in Brief*, vol. 57, p. 110883, 2024.
 
-       python src/limpar_dataset.py data/raw/Dataset1_charging_reports.csv data/processed/dataset1_limpo.csv
+## Quick start (proof of concept)
 
-4. Correr o laboratório (gera o dataset OCPP e corre o ataque S1):
+    pip install -r requirements.txt
+    python poc/limpar_dataset.py data/raw/Dataset1_charging_reports.csv data/processed/dataset1_limpo.csv
+    python poc/laboratorio_ocpp.py data/processed/dataset1_limpo.csv poc/results
 
-       python src/laboratorio_ocpp.py data/processed/dataset1_limpo.csv results
+See `poc/README.md` for details.
 
-## Cenários de ataque
+## License
 
-- **S1 — personificação de um posto:** um atacante liga-se à central com o
-  identificador de um posto legítimo e envia consumos falsos. (implementado)
-- **S2 — força bruta / sobrecarga:** por fazer.
-- **S3 — configuração maliciosa:** por fazer.
-
-## Regras de deteção
-
-- **R1 — ligação duplicada:** duas ligações abertas com o mesmo identificador.
-- **R2 — potência impossível:** energia a dividir pelo tempo acima de 22 kW.
-
-## Fonte dos dados
-
-Sørensen, Å. L., Sartori, I., Lindberg, K. B., & Andresen, I. (2024).
-Electric vehicle charging dataset with 35,000 charging sessions from 12
-residential locations in Norway. *Data in Brief*, 57, 110883.
-Disponível em: https://zenodo.org/records/12730566
-
-## Nota sobre uso de IA
-
-Parte do código e da documentação foi desenvolvida com apoio de IA (Claude),
-revista e compreendida pela autora.
+MIT, see `LICENSE`.

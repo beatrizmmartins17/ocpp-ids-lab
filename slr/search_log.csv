@@ -1,0 +1,5 @@
+Database,Date,Search string,Fields / filters,Records,Status
+IEEE Xplore,2026-12-16,"(""OCPP"" OR ""Open Charge Point Protocol"" OR ""EV charging station"" OR ""charging station management system"") AND (""security"" OR ""intrusion detection"" OR ""anomaly detection"" OR ""incident response"" OR ""recovery"" OR ""SOAR"")","All metadata; years 2017-2026",151,"Title/abstract screening done (58 included)"
+Scopus,,"TITLE-ABS-KEY(same string)","Title, abstract, keywords; years 2017-2026; English",,"To do (replaces SpringerLink)"
+ACM Digital Library,,"Same string","Years 2017-2026",,"To do"
+SpringerLink,2026-12-16,"Same string","Full text; years 2017-2026; English",1415,"Replaced by Scopus: full-text search, not restricted to title/abstract"
